@@ -2,13 +2,12 @@ package btpos.tf2.popfiledsl.itemattributesgenerator
 
 import btpos.tf2.popfiledsl.itemattributesgenerator.CopyableStringIterator.Companion.immutableIterator
 import btpos.tf2.popfiledsl.itemattributesgenerator.Parser.Companion.named
-import btpos.tf2.popfiledsl.itemattributesgenerator.Parser.Companion.parse
 
 interface IFoo {
-	fun doThing()
+	operator fun invoke()
 }
 class FooImpl(): IFoo {
-	override fun doThing() {
+	override fun invoke() {
 		println("Hello, world!")
 	}
 }
@@ -17,7 +16,7 @@ class Bar(val foo: IFoo) : IFoo by foo
 
 fun main() {
 	val myFoo = Bar(FooImpl())
-	myFoo.doThing() // stepping into this works
+	myFoo() // stepping into this works
 	
 	
 	val parseString = "xyz"
